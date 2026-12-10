@@ -181,7 +181,7 @@
             <h3>Keep the download if your browser asks</h3>
             <p>Browsers pause new programs that few people have downloaded yet. If you see a file named <b>Unconfirmed</b> or a message that it "isn't commonly downloaded", the download is waiting for you, not broken.</p>
             <div class="browsers">
-              <div class="bcard">
+              <div class="bcard" data-browser="edge">
                 <h4>Microsoft Edge</h4>
                 <ol>
                   <li>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> to open Downloads.</li>
@@ -189,7 +189,7 @@
                   <li>If it asks again, click <b>Show more</b>, then <b>Keep anyway</b>.</li>
                 </ol>
               </div>
-              <div class="bcard">
+              <div class="bcard" data-browser="chrome">
                 <h4>Google Chrome</h4>
                 <ol>
                   <li>Press <kbd>Ctrl</kbd> + <kbd>J</kbd> to open Downloads.</li>
@@ -200,7 +200,7 @@
             </div>
             <div class="bwarn" aria-hidden="true">
               <span class="bwarn-ic">!</span>
-              <span><b>PocketGuard-1.0.0.exe</b> isn't commonly downloaded. Make sure you trust it before you open it.</span>
+              <span><b data-filename>PocketGuard-1.0.0.exe</b> isn't commonly downloaded. Make sure you trust it before you open it.</span>
               <span class="bwarn-act">⋯ Keep</span>
             </div>
           </div>
@@ -227,7 +227,13 @@
           <div class="inum" aria-hidden="true">5</div>
           <div class="ibody">
             <h3>Install</h3>
-            <p>Click <b>Next</b> through the setup. When it asks about a shortcut, leave it ticked if you want PocketGuard on your desktop. Then click <b>Install</b> and wait for <b>Finish</b>.</p>
+            <p>The PocketGuard Setup window opens. Windows won't ask for an admin password, because PocketGuard installs just for you.</p>
+            <ol class="substeps">
+              <li>On the welcome screen, click <b>Next</b>.</li>
+              <li>On the <b>Shortcuts</b> screen, keep <b>Create desktop shortcut(s)</b> and <b>Create start menu shortcut(s)</b> ticked, then click <b>Next</b>.</li>
+              <li>Click <b>Install</b>.</li>
+              <li>When it's done, click <b>Finish</b>.</li>
+            </ol>
             <p class="inote"><b>Takes 1 to 3 minutes.</b> That's normal: Java comes built in, so Windows unpacks and virus-scans a few hundred files. Leave the window open even if the bar seems stuck.</p>
           </div>
         </li>
@@ -236,7 +242,14 @@
           <div class="inum" aria-hidden="true">6</div>
           <div class="ibody">
             <h3>Set up PocketGuard and start</h3>
-            <p>Open <b>Start</b>, type <b>PocketGuard</b>, and press <kbd>Enter</kbd>, or use the desktop shortcut. The first time, it asks for your name, whether you're a student, worker, or business owner, your starting balance, and a low-balance limit. That's it.</p>
+            <p>Double-click the <b>PocketGuard</b> icon on your desktop, or open <b>Start</b>, type <b>PocketGuard</b>, and press <kbd>Enter</kbd>. The first time, a <b>PocketGuard Setup</b> box asks for:</p>
+            <ul class="substeps">
+              <li><b>Full name</b></li>
+              <li><b>I am a</b>: Student, Worker, or Business Owner. This picks your income sources and expense categories.</li>
+              <li><b>Starting balance (PHP)</b>: the money you have right now.</li>
+              <li><b>Low balance warning at (PHP)</b>: PocketGuard warns you when you drop to this amount.</li>
+            </ul>
+            <p>Click <b>OK</b> and you're in. Next time, it opens straight to your wallet.</p>
           </div>
         </li>
       </ol>
@@ -250,6 +263,10 @@
         <details>
           <summary>Nothing happens when I open the installer</summary>
           <p>Wait up to 20 seconds and check the taskbar for a setup window hiding behind other windows. If it still doesn't start, check the file in Downloads is about <span class="num" data-size>26 MB</span>. If it's smaller, the download didn't finish: delete it and download again.</p>
+        </details>
+        <details>
+          <summary>I open the installer and there's just a sound, no window</summary>
+          <p>PocketGuard is probably already installed. The installer can't install the same version twice, so Windows plays a sound and stops. Open <b>Start</b>, type <b>PocketGuard</b>, and press <kbd>Enter</kbd> to use it. To reinstall from scratch, uninstall it first (see below), then run the installer again.</p>
         </details>
         <details>
           <summary>The install is really slow</summary>

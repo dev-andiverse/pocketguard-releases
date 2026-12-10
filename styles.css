@@ -226,6 +226,9 @@ kbd {
 }
 .browsers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 4px; }
 .bcard { background: rgba(0,0,0,.2); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.substeps { margin: 0 0 12px; padding-left: 22px; color: var(--text-muted); font-size: 15px; display: grid; gap: 6px; max-width: 70ch; }
+.bcard.is-yours { border-color: rgba(245,158,11,.55); background: rgba(245,158,11,.06); }
+.yours { display: inline-block; margin-left: 6px; font-size: 11px; font-weight: 800; color: var(--ink-950); background: var(--gold-200); padding: 2px 8px; border-radius: 999px; vertical-align: 1px; }
 .bcard h4 { margin: 0 0 8px; font-size: 15px; font-weight: 800; color: var(--gold-200); }
 .bcard ol { margin: 0; padding-left: 20px; color: var(--text-muted); font-size: 14.5px; display: grid; gap: 6px; }
 .bwarn {

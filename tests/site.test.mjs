@@ -149,3 +149,24 @@ test('troubleshooting answers the common problems', () => {
   for (const q of ['Unconfirmed', 'antivirus', 'update', 'uninstall', 'safe']) assert.ok(s.toLowerCase().includes(q.toLowerCase()), q);
   assert.ok(s.includes('%APPDATA%\\PocketGuard'));
 });
+
+test('install step 5 names the real installer screens and checkboxes', () => {
+  const s = installSection();
+  assert.ok(s.includes('Create desktop shortcut(s)'));
+  assert.ok(s.includes('Create start menu shortcut(s)'));
+  assert.match(s, /Shortcuts/);
+  for (const b of ['Next', 'Install', 'Finish']) assert.ok(s.includes(`<b>${b}</b>`), b);
+});
+
+test('install step 6 matches the app setup form', () => {
+  const s = installSection();
+  for (const f of ['PocketGuard Setup', 'Full name', 'I am a', 'Starting balance (PHP)', 'Low balance warning at (PHP)']) {
+    assert.ok(s.includes(f), f);
+  }
+});
+
+test('troubleshooting explains the silent sound when already installed', () => {
+  const s = installSection();
+  assert.match(s, /just a sound/i);
+  assert.match(s, /already installed/i);
+});

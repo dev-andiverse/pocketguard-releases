@@ -75,3 +75,11 @@ test('tabKeyTarget moves with arrow keys and wraps around', () => {
   assert.equal(tabKeyTarget(1, 'End', 3), 2);
   assert.equal(tabKeyTarget(1, 'Enter', 3), null);
 });
+
+test('detectBrowser tells Edge from Chrome', () => {
+  const { detectBrowser } = require('../script.js');
+  assert.equal(detectBrowser('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0'), 'edge');
+  assert.equal(detectBrowser('Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36'), 'chrome');
+  assert.equal(detectBrowser('Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:133.0) Gecko/20100101 Firefox/133.0'), 'other');
+  assert.equal(detectBrowser('Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 OPR/116.0.0.0'), 'other');
+});

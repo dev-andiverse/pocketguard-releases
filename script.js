@@ -13,6 +13,22 @@
     return /^Win/i.test(String(platform || '')) && !/Android|iPhone|iPad|Mac/i.test(ua);
   }
 
+  function detectBrowser(userAgent) {
+    var ua = String(userAgent || '');
+    if (/Edg\//.test(ua)) return 'edge';
+    if (/OPR\/|Opera|Vivaldi|YaBrowser|SamsungBrowser/.test(ua)) return 'other';
+    if (/Chrome\//.test(ua)) return 'chrome';
+    return 'other';
+  }
+
+  function markBrowser(doc, win) {
+    var card = doc.querySelector('[data-browser="' + detectBrowser(win.navigator.userAgent) + '"]');
+    if (!card) return;
+    card.classList.add('is-yours');
+    var h = card.querySelector('h4');
+    if (h) h.insertAdjacentHTML('beforeend', ' <span class="yours">Your browser</span>');
+  }
+
   function formatSize(bytes) {
     return Math.round((Number(bytes) || 0) / 1048576) + ' MB';
   }
@@ -172,6 +188,7 @@
     setUpReveal(doc, win);
     setUpHeader(doc, win);
     setUpTabs(doc);
+    markBrowser(doc, win);
     if (!isWindows(win.navigator.userAgent, win.navigator.platform)) showOsNote(doc, win);
     fetchLatest(win.fetch && win.fetch.bind(win)).then(function (release) {
       var info = pickInstaller(release);
@@ -184,7 +201,7 @@
     });
   }
 
-  var api = { isWindows: isWindows, formatSize: formatSize, pickInstaller: pickInstaller, fetchLatest: fetchLatest, tabKeyTarget: tabKeyTarget, init: init };
+  var api = { isWindows: isWindows, detectBrowser: detectBrowser, formatSize: formatSize, pickInstaller: pickInstaller, fetchLatest: fetchLatest, tabKeyTarget: tabKeyTarget, init: init };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window !== 'undefined') {
     window.PocketGuardSite = api;
