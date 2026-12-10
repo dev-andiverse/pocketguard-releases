@@ -105,3 +105,11 @@ test('touch targets and motion follow the UI rules', () => {
   assert.match(css, /scroll-padding-top/);
   assert.match(css, /calc\(var\(--i, 0\) \* 50ms\)/);
 });
+
+test('visitor counting uses Vercel Web Analytics from the same site, and says so', () => {
+  const h = html();
+  assert.match(h, /<script defer src="\/_vercel\/insights\/script\.js"><\/script>/);
+  assert.match(h, /window\.va = window\.va \|\| function/);
+  assert.match(h, /counts visits anonymously, with no cookies/);
+  assert.ok(!/google-analytics|googletagmanager|document\.cookie/.test(h));
+});
