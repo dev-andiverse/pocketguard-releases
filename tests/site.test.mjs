@@ -113,3 +113,39 @@ test('visitor counting uses Vercel Web Analytics from the same site, and says so
   assert.match(h, /counts visits anonymously, with no cookies/);
   assert.ok(!/google-analytics|googletagmanager|document\.cookie/.test(h));
 });
+
+const installSection = () => {
+  const h = html();
+  const start = h.indexOf('id="install"');
+  return h.slice(start, h.indexOf('</section>', start));
+};
+
+test('install guide walks through six numbered steps', () => {
+  const s = installSection();
+  const steps = s.match(/<li class="istep"/g) || [];
+  assert.equal(steps.length, 6);
+  for (const words of ['Download', 'Keep', 'Open the installer', 'Run anyway', 'Install', 'Set up']) {
+    assert.ok(s.includes(words), words);
+  }
+});
+
+test('install guide covers both Edge and Chrome download warnings', () => {
+  const s = installSection();
+  assert.match(s, /Microsoft Edge/);
+  assert.match(s, /Google Chrome/);
+  assert.match(s, /Keep anyway/);
+  assert.match(s, /Ctrl \+ J|Ctrl<\/kbd> \+ <kbd>J/);
+});
+
+test('install guide lists what you need before starting', () => {
+  const s = installSection();
+  for (const need of ['Windows 10 or 11', '64-bit', 'No admin password', 'Java is included']) assert.ok(s.includes(need), need);
+});
+
+test('troubleshooting answers the common problems', () => {
+  const s = installSection();
+  const items = s.match(/<details\b/g) || [];
+  assert.ok(items.length >= 6, `found ${items.length}`);
+  for (const q of ['Unconfirmed', 'antivirus', 'update', 'uninstall', 'safe']) assert.ok(s.toLowerCase().includes(q.toLowerCase()), q);
+  assert.ok(s.includes('%APPDATA%\\PocketGuard'));
+});
