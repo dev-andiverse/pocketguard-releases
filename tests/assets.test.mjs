@@ -34,3 +34,14 @@ test('logo marks use brand colors and the right separation stroke', () => {
   assert.ok(light.includes('stroke="#FFFFFF"'));
   assert.ok(!light.includes('stroke="#0B1F1A"'));
 });
+
+test('real app screenshot exists and the page reserves the right shape for it', () => {
+  assert.ok(existsSync(path('assets/app-screenshot.webp')), 'webp');
+  const { w, h } = pngInfo('assets/app-screenshot.png');
+  assert.ok(w >= 1600, `screenshot is ${w}px wide`);
+  const html = readFileSync(path('index.html'), 'utf8');
+  const img = html.match(/<img src="assets\/app-screenshot\.png"[^>]*>/)[0];
+  const aw = Number(img.match(/width="(\d+)"/)[1]);
+  const ah = Number(img.match(/height="(\d+)"/)[1]);
+  assert.ok(Math.abs(aw / ah - w / h) / (w / h) < 0.01, `img ${aw}x${ah} vs file ${w}x${h}`);
+});
