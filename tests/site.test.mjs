@@ -36,7 +36,9 @@ test('sharing meta', () => {
   const h = html();
   assert.match(h, /property="og:title"/);
   assert.match(h, /property="og:description"/);
-  assert.match(h, /property="og:image"\s+content="[^"]*assets\/og-image\.png"/);
+  assert.match(h, /property="og:image"\s+content="https:\/\/getpocketguard\.vercel\.app\/assets\/og-image\.png"/);
+  assert.match(h, /property="og:url"\s+content="https:\/\/getpocketguard\.vercel\.app\/"/);
+  assert.match(h, /rel="canonical"\s+href="https:\/\/getpocketguard\.vercel\.app\/"/);
   assert.match(h, /name="twitter:card"/);
   assert.match(h, /<meta name="description"/);
   assert.match(h, /<link rel="icon"[^>]*href="favicon\.svg"/);
@@ -57,7 +59,7 @@ test('no third-party requests', () => {
   const urls = [...html().matchAll(/\b(?:src|href|srcset)="(http[^"]*)"/g)].map((m) => m[1]);
   for (const u of urls) {
     assert.ok(u.startsWith('https://github.com/dev-andiverse/pocketguard-releases')
-      || u.startsWith('https://dev-andiverse.github.io/pocketguard-releases'), u);
+      || u.startsWith('https://getpocketguard.vercel.app/'), u);
   }
 });
 
