@@ -31,6 +31,7 @@
     <a class="brand" href="#top"><img src="assets/logo-mark.svg" width="34" height="34" alt="">PocketGuard</a>
     <nav aria-label="Main">
       <a href="#benefits">Features</a>
+      <a href="#tour">Tour</a>
       <a href="#install">How to install</a>
       <a class="btn sm" data-download href="https://github.com/dev-andiverse/pocketguard-releases/releases/latest"><svg width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg>Download</a>
     </nav>
@@ -46,7 +47,7 @@
         <p class="sub" data-reveal style="--i:2">PocketGuard tracks your income, spending and budgets in one place. It's free, works offline, and your data never leaves your PC.</p>
         <div class="ctas" data-reveal style="--i:3">
           <a class="btn" data-download href="https://github.com/dev-andiverse/pocketguard-releases/releases/latest"><svg width="20" height="20" aria-hidden="true"><use href="#i-dl"/></svg>Download for Windows</a>
-          <a class="ghost" href="#benefits">See how it works <span aria-hidden="true">↓</span></a>
+          <a class="ghost" href="#tour">See how it works <span aria-hidden="true">↓</span></a>
         </div>
         <div class="trust" data-reveal style="--i:4">
           <span><svg width="16" height="16" aria-hidden="true"><use href="#i-check"/></svg>Windows 10 &amp; 11</span>
@@ -80,6 +81,33 @@
         <article class="card" data-reveal style="--i:1"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-9-9v9z"/><path d="M15 3.5A9 9 0 0 1 20.5 9H15z"/></svg></div><h3>Budgets that speak up</h3><p>Get a heads-up before you overspend, not after.</p></article>
         <article class="card" data-reveal style="--i:2"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div><h3>See where it all goes</h3><p>Spending per category and your top expense at a glance.</p></article>
         <article class="card" data-reveal style="--i:3"><div class="ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div><h3>Yours alone</h3><p>No account, no cloud. It works offline, and your data stays on your PC.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tour" id="tour">
+    <div class="wrap">
+      <span class="tag" data-reveal>See it in action</span>
+      <h2 data-reveal style="--i:1">Everything in one clear window.</h2>
+      <p class="lead" data-reveal style="--i:2">These are real screens from PocketGuard, using a week of sample spending.</p>
+      <div class="tour-tabs" role="tablist" aria-label="App screens" data-reveal style="--i:3">
+        <button type="button" role="tab" id="tab-history" aria-controls="panel-history" aria-selected="true">Transactions</button>
+        <button type="button" role="tab" id="tab-budgets" aria-controls="panel-budgets" aria-selected="false" tabindex="-1">Budgets</button>
+        <button type="button" role="tab" id="tab-summary" aria-controls="panel-summary" aria-selected="false" tabindex="-1">Summary</button>
+      </div>
+      <div class="tour-stage" data-reveal style="--i:4">
+        <figure class="tour-panel" role="tabpanel" id="panel-history" aria-labelledby="tab-history">
+          <picture><source srcset="assets/app-screenshot.webp" type="image/webp"><img src="assets/app-screenshot.png" width="1280" height="800" loading="lazy" alt="Transaction history with income in green and expenses in red"></picture>
+          <figcaption>Every peso in and out, with your balance and low-balance status always on top.</figcaption>
+        </figure>
+        <figure class="tour-panel" role="tabpanel" id="panel-budgets" aria-labelledby="tab-budgets" hidden>
+          <picture><source srcset="assets/app-budgets.webp" type="image/webp"><img src="assets/app-budgets.png" width="1280" height="800" loading="lazy" alt="Monthly budgets with progress bars; Food and Drinks is orange at 82 percent"></picture>
+          <figcaption>Set a monthly limit per category. Bars turn orange at 80%, so you can slow down in time.</figcaption>
+        </figure>
+        <figure class="tour-panel" role="tabpanel" id="panel-summary" aria-labelledby="tab-summary" hidden>
+          <picture><source srcset="assets/app-summary.webp" type="image/webp"><img src="assets/app-summary.png" width="1280" height="800" loading="lazy" alt="Financial summary with net savings and a bar chart of spending per category"></picture>
+          <figcaption>Your net savings and where the money went, ranked by category. Export it as a text file anytime.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -151,7 +179,7 @@
   <div class="wrap">
     <span class="brand"><img src="assets/logo-mark.svg" width="24" height="24" alt="">PocketGuard</span>
     <span>Free. Updates built in.</span>
-    <span class="madeby">Made by <img src="assets/strive-logo.png" height="30" width="76" alt="Strive"></span>
+    <span class="madeby">Made by <img src="assets/strive-logo.png" height="30" width="76" alt="Strive" loading="lazy"></span>
     <div class="links">
       <a href="https://github.com/dev-andiverse/pocketguard-releases/releases">All versions</a>
       <a href="https://github.com/dev-andiverse/pocketguard-releases#readme">README</a>

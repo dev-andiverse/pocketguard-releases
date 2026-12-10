@@ -65,3 +65,13 @@ test('fetchLatest returns the release on success', async () => {
   const r = await fetchLatest(async () => ({ ok: true, json: async () => ({ tag_name: 'v1' }) }), 1000);
   assert.deepEqual(r, { tag_name: 'v1' });
 });
+
+test('tabKeyTarget moves with arrow keys and wraps around', () => {
+  const { tabKeyTarget } = require('../script.js');
+  assert.equal(tabKeyTarget(0, 'ArrowRight', 3), 1);
+  assert.equal(tabKeyTarget(2, 'ArrowRight', 3), 0);
+  assert.equal(tabKeyTarget(0, 'ArrowLeft', 3), 2);
+  assert.equal(tabKeyTarget(1, 'Home', 3), 0);
+  assert.equal(tabKeyTarget(1, 'End', 3), 2);
+  assert.equal(tabKeyTarget(1, 'Enter', 3), null);
+});

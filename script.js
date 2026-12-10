@@ -48,6 +48,50 @@
     });
   }
 
+  function tabKeyTarget(current, key, count) {
+    if (key === "ArrowRight" || key === "ArrowDown") return (current + 1) % count;
+    if (key === "ArrowLeft" || key === "ArrowUp") return (current - 1 + count) % count;
+    if (key === "Home") return 0;
+    if (key === "End") return count - 1;
+    return null;
+  }
+
+  function setUpTabs(doc) {
+    var list = doc.querySelector("[role=tablist]");
+    if (!list) return;
+    var tabs = list.querySelectorAll("[role=tab]");
+    var select = function (index, focus) {
+      for (var i = 0; i < tabs.length; i++) {
+        var on = i === index;
+        var panel = doc.getElementById(tabs[i].getAttribute("aria-controls"));
+        tabs[i].setAttribute("aria-selected", on ? "true" : "false");
+        tabs[i].tabIndex = on ? 0 : -1;
+        if (panel) {
+          if (on && panel.hidden) {
+            panel.hidden = false;
+            panel.classList.remove("is-entering");
+            void panel.offsetWidth; // restart the crossfade if tabs are switched quickly
+            panel.classList.add("is-entering");
+          } else if (!on) {
+            panel.hidden = true;
+          }
+        }
+      }
+      if (focus) tabs[index].focus();
+    };
+    for (var i = 0; i < tabs.length; i++) {
+      (function (index) {
+        tabs[index].addEventListener("click", function () { select(index, false); });
+        tabs[index].addEventListener("keydown", function (e) {
+          var next = tabKeyTarget(index, e.key, tabs.length);
+          if (next === null) return;
+          e.preventDefault();
+          select(next, true);
+        });
+      })(i);
+    }
+  }
+
   function setText(doc, selector, value) {
     var els = doc.querySelectorAll(selector);
     for (var i = 0; i < els.length; i++) els[i].textContent = value;
@@ -127,6 +171,7 @@
     doc.documentElement.classList.add('js');
     setUpReveal(doc, win);
     setUpHeader(doc, win);
+    setUpTabs(doc);
     if (!isWindows(win.navigator.userAgent, win.navigator.platform)) showOsNote(doc, win);
     fetchLatest(win.fetch && win.fetch.bind(win)).then(function (release) {
       var info = pickInstaller(release);
@@ -139,7 +184,7 @@
     });
   }
 
-  var api = { isWindows: isWindows, formatSize: formatSize, pickInstaller: pickInstaller, fetchLatest: fetchLatest, init: init };
+  var api = { isWindows: isWindows, formatSize: formatSize, pickInstaller: pickInstaller, fetchLatest: fetchLatest, tabKeyTarget: tabKeyTarget, init: init };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   if (typeof window !== 'undefined') {
     window.PocketGuardSite = api;

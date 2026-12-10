@@ -29,6 +29,31 @@ public class Shot {
             f.validate();
         });
         Thread.sleep(1500);
+        capture(f, out, scale);
+        // Extra arguments like "Budgets=assets/app-budgets.png" select that tab and capture again
+        for (int a = 2; a < args.length; a++) {
+            String[] kv = args[a].split("=", 2);
+            SwingUtilities.invokeAndWait(() -> selectTab(f.getContentPane(), kv[0]));
+            Thread.sleep(1200);
+            capture(f, kv[1], scale);
+        }
+        System.exit(0);
+    }
+
+    static boolean selectTab(Container c, String title) {
+        for (Component child : c.getComponents()) {
+            if (child instanceof JTabbedPane) {
+                JTabbedPane tabs = (JTabbedPane) child;
+                for (int i = 0; i < tabs.getTabCount(); i++) {
+                    if (tabs.getTitleAt(i).startsWith(title)) { tabs.setSelectedIndex(i); return true; }
+                }
+            }
+            if (child instanceof Container && selectTab((Container) child, title)) return true;
+        }
+        return false;
+    }
+
+    static void capture(JFrame f, String out, double scale) throws Exception {
         final BufferedImage[] img = new BufferedImage[1];
         SwingUtilities.invokeAndWait(() -> {
             JRootPane root = f.getRootPane();
@@ -43,7 +68,6 @@ public class Shot {
             g.dispose();
         });
         ImageIO.write(img[0], "png", new File(out));
-        System.out.println("Saved " + img[0].getWidth() + "x" + img[0].getHeight());
-        System.exit(0);
+        System.out.println("Saved " + out + " " + img[0].getWidth() + "x" + img[0].getHeight());
     }
 }

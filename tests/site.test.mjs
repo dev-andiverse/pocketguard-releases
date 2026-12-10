@@ -75,3 +75,31 @@ test('css tokens', () => {
   }
   assert.match(css, /@media \(prefers-reduced-motion: reduce\)/);
 });
+
+test('tour section has accessible tabs for three real screens', () => {
+  const h = html();
+  assert.match(h, /id="tour"/);
+  assert.match(h, /role="tablist"/);
+  const tabs = h.match(/<button\b[^>]*role="tab"[^>]*>/g) || [];
+  assert.equal(tabs.length, 3);
+  assert.equal(tabs.filter((t) => /aria-selected="true"/.test(t)).length, 1);
+  for (const t of tabs) assert.match(t, /aria-controls="[^"]+"/);
+  const panels = h.match(/role="tabpanel"/g) || [];
+  assert.equal(panels.length, 3);
+  for (const img of ['app-screenshot', 'app-budgets', 'app-summary']) assert.ok(h.includes(`assets/${img}.png`), img);
+});
+
+test('below-the-fold images load lazily', () => {
+  const h = html();
+  for (const n of ['app-budgets', 'app-summary']) {
+    assert.match(h, new RegExp('<img src="assets/' + n + '\.png"[^>]*loading="lazy"'), n);
+  }
+});
+
+test('touch targets and motion follow the UI rules', () => {
+  const css = read('styles.css');
+  assert.match(css, /min-height:\s*44px/);
+  assert.match(css, /text-wrap:\s*balance/);
+  assert.match(css, /scroll-padding-top/);
+  assert.match(css, /calc\(var\(--i, 0\) \* 50ms\)/);
+});
