@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PocketGuard user manual: every feature, step by step</title>
+<meta name="description" content="How to use every feature of PocketGuard: first-time setup, recording income and expenses, budgets, the allowance, salary and business trackers, summaries, backups and updates.">
+<meta name="theme-color" content="#0B1F1A">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:title" content="PocketGuard user manual">
+<meta property="og:description" content="Every PocketGuard feature, step by step, with screenshots of the real app.">
+<meta property="og:image" content="https://getpocketguard.vercel.app/assets/og-image.png">
+<meta property="og:url" content="https://getpocketguard.vercel.app/manual">
+<link rel="canonical" href="https://getpocketguard.vercel.app/manual">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="styles.css">
+<script src="script.js" defer></script>
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body class="manual-page">
+<a class="skip" href="#setup">Skip to the manual</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11m0 0l-4.5-4.5M12 15l4.5-4.5M5 19h14" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/"><img src="assets/logo-mark.svg" width="34" height="34" alt="">PocketGuard</a>
+    <nav aria-label="Main">
+      <a href="/#benefits">Features</a>
+      <a href="/#install">How to install</a>
+      <a href="/manual" aria-current="page">Manual</a>
+      <a class="btn sm" data-download href="https://github.com/dev-andiverse/pocketguard-releases/releases/latest"><svg width="16" height="16" aria-hidden="true"><use href="#i-dl"/></svg>Download</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="mhero">
+    <div class="wrap">
+      <span class="tag">User manual · version <span data-version>v1.0.1</span></span>
+      <h1>How to use PocketGuard</h1>
+      <p class="lead">Every feature, step by step, with screenshots of the real app. New here? Install PocketGuard first with the <a href="/#install">install guide</a>, then start at <a href="#setup">First-time setup</a>.</p>
+    </div>
+  </section>
+
+  <div class="wrap mlayout">
+    <nav class="toc" aria-label="Manual contents">
+      <p class="toc-h">Contents</p>
+      <ol>
+        <li><a href="#setup">First-time setup</a></li>
+        <li><a href="#main-window">The main window</a></li>
+        <li><a href="#record">Record income and expenses</a></li>
+        <li><a href="#history">Transaction history</a></li>
+        <li><a href="#tracker">Allowance and salary tracker</a></li>
+        <li><a href="#business">Business tracker</a></li>
+        <li><a href="#budgets">Budgets</a></li>
+        <li><a href="#summary">Summary and reports</a></li>
+        <li><a href="#low-balance">Low balance warning</a></li>
+        <li><a href="#menus">Menus: save, backup, updates</a></li>
+        <li><a href="#data">Your data</a></li>
+      </ol>
+    </nav>
+
+    <article class="mbody">
+
+      <section id="setup" class="msec">
+        <h2><span class="mn">1</span>First-time setup</h2>
+        <p>The first time you open PocketGuard, the <b>PocketGuard Setup</b> box asks a few questions. It only appears once.</p>
+        <figure class="shot dlg" style="--w:364px">
+          <img src="assets/manual/dlg-setup.webp" width="546" height="398" loading="lazy" alt="The PocketGuard Setup box with fields for full name, user type, school or course, starting balance and low balance warning">
+        </figure>
+        <ol class="msteps">
+          <li><b>Full name:</b> your name. It shows at the top of the app and on your summaries.</li>
+          <li><b>I am a:</b> choose Student, Worker, or Business Owner. This sets which income sources and expense categories you get, and which tracker tab you see.</li>
+          <li><b>School or course / Employer / Business name (optional):</b> the label changes with your choice above.</li>
+          <li><b>Starting balance (PHP):</b> the money you have right now.</li>
+          <li><b>Low balance warning at (PHP):</b> PocketGuard warns you when your balance drops to this amount.</li>
+          <li>Click <b>OK</b>.</li>
+        </ol>
+        <div class="mtable-wrap">
+          <table class="mtable">
+            <caption>What each user type gets</caption>
+            <thead><tr><th scope="col">User type</th><th scope="col">Income sources</th><th scope="col">Expense categories</th><th scope="col">Extra tab</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Student</th><td>Weekly Allowance, Monthly Allowance, Scholarship Stipend, Gift, Side Income</td><td>Food and Drinks, Transportation, School Supplies, Bills and Load, Personal and Other</td><td>Allowance</td></tr>
+              <tr><th scope="row">Worker</th><td>Salary, Overtime Pay, Bonus, Other Income</td><td>Food and Groceries, Transportation, Housing and Utilities, Health and Insurance, Personal and Other</td><td>Salary</td></tr>
+              <tr><th scope="row">Business Owner</th><td>Product Sales, Service Fees, Other Business Income</td><td>Inventory and Supplies, Operating Costs, Employee Wages, Transportation and Delivery, Personal and Other</td><td>Business</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="main-window" class="msec">
+        <h2><span class="mn">2</span>The main window</h2>
+        <p>Everything happens in one window. Here's what each part does.</p>
+        <figure class="shot">
+          <img src="assets/manual/main.webp" width="1920" height="1104" loading="lazy" alt="The PocketGuard main window showing four summary cards, the action buttons, the Add Transaction form and the transaction history table">
+          <figcaption>The main window, with sample data for a student.</figcaption>
+        </figure>
+        <dl class="parts">
+          <div><dt>Month (top right)</dt><dd>Pick a month to see only that month in the income and expense cards, the history and the summary. <b>All months</b> shows everything. Your Current Balance always shows all of your money.</dd></div>
+          <div><dt>Four cards</dt><dd><b>Total Income</b> and <b>Total Expenses</b> for the month you picked, your <b>Current Balance</b>, and your <b>Low Balance Limit</b> with its status: <b>OK</b> or <b>LOW BALANCE</b>.</dd></div>
+          <div><dt>Actions</dt><dd>Shortcuts: <b>Record Income</b>, <b>Record Expense</b>, <b>View History</b>, <b>Generate Summary</b>, <b>Update Low Balance Threshold</b>, and <b>Save and Exit</b>.</dd></div>
+          <div><dt>Add Transaction (left)</dt><dd>The form you use to record money coming in or going out.</dd></div>
+          <div><dt>Tabs</dt><dd><b>Transaction History</b>, your tracker (<b>Allowance</b>, <b>Salary</b> or <b>Business</b>), <b>Budgets</b>, and <b>Summary</b>.</dd></div>
+        </dl>
+      </section>
+
+      <section id="record" class="msec">
+        <h2><span class="mn">3</span>Record income and expenses</h2>
+        <div class="split">
+          <figure class="shot dlg" style="--w:194px">
+            <img src="assets/manual/form-filled.webp" width="290" height="430" loading="lazy" alt="The Add Transaction form filled in with an expense: Food and Drinks, Dinner with friends, 200.00 pesos, dated today">
+          </figure>
+          <div>
+            <ol class="msteps">
+              <li>Click <b>Record Expense</b> or <b>Record Income</b> in the Actions row. Or set <b>Type</b> in the form yourself.</li>
+              <li>Choose a <b>Category</b> (for expenses) or <b>Income Source</b> (for income).</li>
+              <li>Type a short <b>Description</b>, like "Lunch" or "Weekly allowance".</li>
+              <li>Enter the <b>Amount (PHP)</b>, for example <code>200</code> or <code>149.50</code>.</li>
+              <li>Check the <b>Date (YYYY-MM-DD)</b>. It starts as today.</li>
+              <li>Click <b>Add Transaction</b> or press <kbd>Enter</kbd>.</li>
+            </ol>
+            <p>The cards and history update straight away, and your wallet is saved automatically.</p>
+          </div>
+        </div>
+        <p class="mnote"><b>PocketGuard won't let your balance go below zero.</b> If an expense is more than your current balance, you'll see <b>Insufficient funds</b> and nothing is recorded.</p>
+        <p>If the expense brings a budget to 80% or more, or your balance down to your low balance limit, a warning pops up. See <a href="#budgets">Budgets</a> and <a href="#low-balance">Low balance warning</a>.</p>
+      </section>
+
+      <section id="history" class="msec">
+        <h2><span class="mn">4</span>Transaction history</h2>
+        <p>The <b>Transaction History</b> tab lists everything you've recorded. Income shows in green with a <b>+</b>, expenses in red with a <b>−</b>.</p>
+        <ul class="mlist">
+          <li><b>Filter:</b> use <b>Type</b> (All, Income or Expense) and <b>Category or Source</b> to narrow the list.</li>
+          <li><b>Sort:</b> click any column heading, such as <b>Date</b> or <b>Amount (PHP)</b>. Click again to reverse the order.</li>
+          <li><b>Pick a month:</b> use <b>Month</b> at the top right to see just one month.</li>
+        </ul>
+        <h3>Fix a mistake</h3>
+        <div class="split">
+          <figure class="shot dlg" style="--w:364px">
+            <img src="assets/manual/dlg-edit.webp" width="546" height="321" loading="lazy" alt="The Edit transaction box for TX108 with type, category, description, amount and date filled in">
+          </figure>
+          <ol class="msteps">
+            <li>Click a transaction, then <b>Edit Selected</b>. You can also double-click the row.</li>
+            <li>Change anything: type, category, description, amount or date.</li>
+            <li>Click <b>OK</b>.</li>
+          </ol>
+        </div>
+        <h3>Delete a transaction</h3>
+        <div class="split">
+          <figure class="shot dlg" style="--w:262px">
+            <img src="assets/manual/dlg-delete.webp" width="393" height="182" loading="lazy" alt="The Confirm delete box asking Delete transaction TX108, with Yes and No buttons">
+          </figure>
+          <p>Click a transaction, click <b>Delete Selected</b>, then <b>Yes</b>. You can't delete an income, or edit an amount, if doing so would push your balance below zero.</p>
+        </div>
+      </section>
+
+      <section id="tracker" class="msec">
+        <h2><span class="mn">5</span>Allowance and salary tracker</h2>
+        <p>Students get an <b>Allowance</b> tab and workers get a <b>Salary</b> tab. Each one tells you how much you can safely spend per day until your next allowance or payday.</p>
+        <figure class="shot">
+          <img src="assets/manual/allowance.webp" width="1920" height="1104" loading="lazy" alt="The Student Allowance Tracker showing a 6,000 peso monthly allowance, amount spent, amount remaining, days left, safe spending per day, spending today, a progress bar and a pace warning">
+          <figcaption>The Allowance tab. The Salary tab for workers works the same way.</figcaption>
+        </figure>
+        <h3>Set it up once</h3>
+        <ol class="msteps">
+          <li>Enter your <b>Allowance per period</b> (or <b>Salary per period</b>) in PHP.</li>
+          <li>Choose the <b>Frequency</b>: Weekly or Monthly for students, and Weekly, Twice a month or Monthly for workers.</li>
+          <li>Optional: set <b>Set aside %</b> to save part of each allowance or salary before you spend. PocketGuard leaves that amount out of what you can spend.</li>
+          <li>Click <b>Save Settings</b>.</li>
+        </ol>
+        <h3>Read the cards</h3>
+        <dl class="parts">
+          <div><dt>Spent this period</dt><dd>All your expenses since the period started.</dd></div>
+          <div><dt>Remaining to spend</dt><dd>What's left after spending and the set-aside amount. It turns red if you've overspent.</dd></div>
+          <div><dt>Days left (including today)</dt><dd>Days until the period ends.</dd></div>
+          <div><dt>Safe spending per day</dt><dd>Remaining money divided by days left. Stay under it and your money lasts.</dd></div>
+          <div><dt>Spent today</dt><dd>Turns red if today's spending is over your safe daily amount.</dd></div>
+        </dl>
+        <p>Under the bar, a message tells you how you're doing. Green means you're on track. Amber means your money will run out before the period ends at your current pace. Red means you've overspent.</p>
+        <h3>When your allowance or salary arrives</h3>
+        <div class="split">
+          <figure class="shot dlg" style="--w:412px">
+            <img src="assets/manual/dlg-record.webp" width="618" height="182" loading="lazy" alt="A box asking to record 6,000 pesos as Monthly Allowance income dated today, with Yes and No buttons">
+          </figure>
+          <p>Click <b>Record Allowance Received</b> (or <b>Record Salary Received</b>), then <b>Yes</b>. PocketGuard records it as income dated today, so you don't have to fill in the form.</p>
+        </div>
+      </section>
+
+      <section id="business" class="msec">
+        <h2><span class="mn">6</span>Business tracker</h2>
+        <p>Business owners get a <b>Business</b> tab instead. It shows how the month is going and whether you're on course for your profit goal.</p>
+        <figure class="shot">
+          <img src="assets/manual/business.webp" width="1920" height="1104" loading="lazy" alt="The Business Tracker showing revenue, expenses, net profit, profit margin, progress toward a 20,000 peso profit target, and a chart of where the money goes">
+          <figcaption>The Business tab, with sample data for a bakeshop.</figcaption>
+        </figure>
+        <ol class="msteps">
+          <li>Record sales as <b>Income</b> and business costs as <b>Expenses</b>, using the Add Transaction form.</li>
+          <li>Enter a <b>Monthly profit target (PHP)</b> and click <b>Save Target</b>.</li>
+          <li>Check the cards: <b>Revenue (sales)</b>, <b>Expenses</b>, <b>Net profit</b> and <b>Profit margin</b>.</li>
+        </ol>
+        <p>The bar shows how close you are to your target, and the message under it tells you how much more profit you need, or by how much you've passed it. Below that you'll see your average daily revenue, your biggest expense, and a chart of <b>Where the money goes</b>.</p>
+      </section>
+
+      <section id="budgets" class="msec">
+        <h2><span class="mn">7</span>Budgets</h2>
+        <p>Give any expense category a monthly limit. The <b>Budgets</b> tab shows how much you've spent against it, with a bar that turns red when you go over.</p>
+        <figure class="shot">
+          <img src="assets/manual/budgets.webp" width="1920" height="1104" loading="lazy" alt="The Budgets tab listing each category with its monthly budget, amount spent, amount remaining and a progress bar; School Supplies is over budget">
+        </figure>
+        <h3>Set or change a budget</h3>
+        <div class="split">
+          <figure class="shot dlg" style="--w:262px">
+            <img src="assets/manual/dlg-budget.webp" width="393" height="188" loading="lazy" alt="The Set budget box asking for the monthly budget for Food and Drinks, filled in with 1500.00">
+          </figure>
+          <ol class="msteps">
+            <li>Click a category in the list.</li>
+            <li>Click <b>Set / Change Budget</b>, or double-click the row.</li>
+            <li>Type the monthly limit in PHP and click <b>OK</b>.</li>
+          </ol>
+        </div>
+        <p>To remove a limit, click the category and then <b>Clear Budget</b>.</p>
+        <h3>Budget warnings</h3>
+        <div class="split">
+          <figure class="shot dlg" style="--w:429px">
+            <img src="assets/manual/dlg-warning.webp" width="644" height="183" loading="lazy" alt="A warning: Heads up, Food and Drinks budget for December 2026 is 88% used, spent 1,315 of 1,500 pesos">
+          </figure>
+          <p>When an expense brings a category to <b>80%</b> of its budget, you get a <b>Heads up</b>. Go past the limit and you'll see <b>Over budget</b> with how much you're over.</p>
+        </div>
+        <p>Budgets are monthly. If <b>Month</b> is set to All months, the tab shows the current month.</p>
+      </section>
+
+      <section id="summary" class="msec">
+        <h2><span class="mn">8</span>Summary and reports</h2>
+        <p>Click <b>Generate Summary</b> in the Actions row, or open the <b>Summary</b> tab.</p>
+        <figure class="shot">
+          <img src="assets/manual/summary.webp" width="1920" height="1104" loading="lazy" alt="The Summary tab with a financial summary report and a bar chart of expenses by category">
+        </figure>
+        <ul class="mlist">
+          <li><b>Full summary</b> shows your starting balance, total income, total expenses, net savings, current balance and balance status. It follows the <b>Month</b> you pick at the top.</li>
+          <li><b>Report:</b> choose a category instead of Full summary to see a report on just that category.</li>
+          <li><b>Expenses by Category</b> shows a bar for each category, with its amount and share of your spending.</li>
+          <li><b>Export Summary to Text File</b> saves the report as <code>PocketGuard_Summary_&lt;date&gt;.txt</code> in your <b>Documents</b> folder, ready to print or share.</li>
+        </ul>
+      </section>
+
+      <section id="low-balance" class="msec">
+        <h2><span class="mn">9</span>Low balance warning</h2>
+        <div class="split">
+          <figure class="shot dlg" style="--w:365px">
+            <img src="assets/manual/dlg-threshold.webp" width="548" height="216" loading="lazy" alt="The Update Low Balance Threshold box asking for a new low balance limit, filled in with 1000.00">
+          </figure>
+          <div>
+            <p>When your balance is at or below your limit, the fourth card says <b>Status: LOW BALANCE</b>, and a warning pops up each time you record an expense.</p>
+            <ol class="msteps">
+              <li>To change the limit, click <b>Update Low Balance Threshold</b>.</li>
+              <li>Type the new amount in PHP.</li>
+              <li>Click <b>OK</b>.</li>
+            </ol>
+          </div>
+        </div>
+      </section>
+
+      <section id="menus" class="msec">
+        <h2><span class="mn">10</span>Menus: save, backup, updates</h2>
+        <div class="menus">
+          <figure class="shot">
+            <img src="assets/manual/menu-file.webp" width="420" height="175" loading="lazy" alt="The File menu open, showing Save Now and Save and Exit">
+            <figcaption><b>File</b></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/manual/menu-admin.webp" width="420" height="175" loading="lazy" alt="The Admin menu open, showing Export Backup (CSV) and Reset Local Data">
+            <figcaption><b>Admin</b></figcaption>
+          </figure>
+          <figure class="shot">
+            <img src="assets/manual/menu-help.webp" width="420" height="175" loading="lazy" alt="The Help menu open, showing Check for Updates and About PocketGuard">
+            <figcaption><b>Help</b></figcaption>
+          </figure>
+        </div>
+        <dl class="parts">
+          <div><dt>File → Save Now</dt><dd>Saves everything right away. PocketGuard already saves after every change, so you rarely need this.</dd></div>
+          <div><dt>File → Save and Exit</dt><dd>Saves and closes PocketGuard.</dd></div>
+          <div><dt>Admin → Export Backup (CSV)</dt><dd>Saves a copy of your wallet and all transactions as <code>PocketGuard_Backup_&lt;date&gt;.csv</code> in your <b>Documents</b> folder.</dd></div>
+          <div><dt>Admin → Reset Local Data</dt><dd>Deletes your profile, wallet and every transaction, then starts first-time setup again. <b>This can't be undone</b>, so export a backup first.</dd></div>
+          <div><dt>Help → Check for Updates</dt><dd>Checks for a newer version. PocketGuard also checks quietly each time it starts and tells you when an update is out.</dd></div>
+          <div><dt>Help → About PocketGuard</dt><dd>Shows which version you have.</dd></div>
+        </dl>
+      </section>
+
+      <section id="data" class="msec">
+        <h2><span class="mn">11</span>Your data</h2>
+        <ul class="mlist">
+          <li><b>Stays on your PC.</b> PocketGuard has no account and no cloud. Your data is saved in <code>%APPDATA%\PocketGuard</code>.</li>
+          <li><b>Saved automatically</b> after every transaction, edit, budget or setting change.</li>
+          <li><b>Kept when you update.</b> Installing a new version keeps everything.</li>
+          <li><b>Kept when you uninstall</b>, in case you reinstall. Delete the <code>%APPDATA%\PocketGuard</code> folder to remove it for good.</li>
+          <li><b>Exports go to Documents:</b> summaries and backups are saved there.</li>
+        </ul>
+        <p class="mnote">Need help installing or updating? See the <a href="/#install">install guide and troubleshooting</a>.</p>
+      </section>
+
+    </article>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="brand"><img src="assets/logo-mark.svg" width="24" height="24" alt="">PocketGuard</span>
+    <span>Free. Updates built in. This site counts visits anonymously, with no cookies.</span>
+    <span class="madeby">Made by <img src="assets/strive-logo.png" height="30" width="76" alt="Strive" loading="lazy"></span>
+    <div class="links">
+      <a href="/">Download page</a>
+      <a href="https://github.com/dev-andiverse/pocketguard-releases/releases">All versions</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,12 @@
+WALLET,W001,10000.0,22950.0,3000.0
+INCOME,TX101,2026-12-01,6200.0,Product Sales,Weekend bread sales
+EXPENSE,TX102,2026-12-02,4800.0,Inventory and Supplies,Flour sugar and butter
+INCOME,TX103,2026-12-04,5400.0,Product Sales,Cake orders
+EXPENSE,TX104,2026-12-05,1250.0,Operating Costs,Electricity bill
+INCOME,TX105,2026-12-07,7300.0,Product Sales,Weekend bread sales
+EXPENSE,TX106,2026-12-08,3500.0,Employee Wages,Helper weekly pay
+INCOME,TX107,2026-12-10,2500.0,Service Fees,Baking class
+EXPENSE,TX108,2026-12-11,900.0,Transportation and Delivery,Delivery rider
+INCOME,TX109,2026-12-13,8100.0,Product Sales,Christmas cookie boxes
+EXPENSE,TX110,2026-12-13,2600.0,Inventory and Supplies,Packaging and ribbons
+EXPENSE,TX111,2026-12-14,3500.0,Employee Wages,Helper weekly pay

@@ -180,6 +180,21 @@
     update();
   }
 
+  /** Manual page: marks the contents link for the section being read. */
+  function setUpToc(doc, win) {
+    var links = doc.querySelectorAll('.toc a[href^="#"]');
+    if (!links.length || !('IntersectionObserver' in win)) return;
+    var byId = {};
+    for (var i = 0; i < links.length; i++) byId[links[i].getAttribute('href').slice(1)] = links[i];
+    var io = new win.IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        for (var k in byId) byId[k].classList.toggle('is-current', k === e.target.id);
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    for (var id in byId) { var sec = doc.getElementById(id); if (sec) io.observe(sec); }
+  }
+
   function init(doc, win) {
     doc = doc || document;
     win = win || window;
@@ -189,6 +204,7 @@
     setUpHeader(doc, win);
     setUpTabs(doc);
     markBrowser(doc, win);
+    setUpToc(doc, win);
     if (!isWindows(win.navigator.userAgent, win.navigator.platform)) showOsNote(doc, win);
     fetchLatest(win.fetch && win.fetch.bind(win)).then(function (release) {
       var info = pickInstaller(release);

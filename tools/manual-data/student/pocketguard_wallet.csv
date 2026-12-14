@@ -1,0 +1,15 @@
+WALLET,W001,2000.0,6026.0,1000.0
+INCOME,TX101,2026-12-01,6000.0,Monthly Allowance,Monthly allowance
+EXPENSE,TX102,2026-12-01,85.0,Transportation,Jeepney to school
+EXPENSE,TX103,2026-12-02,320.0,School Supplies,Notebooks and pens
+EXPENSE,TX104,2026-12-03,165.0,Food and Drinks,Lunch with classmates
+EXPENSE,TX105,2026-12-04,299.0,Bills and Load,Mobile data promo
+EXPENSE,TX106,2026-12-05,140.0,Food and Drinks,Merienda
+EXPENSE,TX107,2026-12-07,60.0,Transportation,Tricycle
+EXPENSE,TX108,2026-12-08,450.0,Food and Drinks,Groceries for the dorm
+INCOME,TX109,2026-12-09,500.0,Side Income,Tutoring
+EXPENSE,TX110,2026-12-10,120.0,Personal and Other,Haircut
+EXPENSE,TX111,2026-12-11,380.0,School Supplies,Project materials
+EXPENSE,TX112,2026-12-12,210.0,Food and Drinks,Lunch
+EXPENSE,TX113,2026-12-14,95.0,Transportation,Jeepney and tricycle
+EXPENSE,TX114,2026-12-14,150.0,Food and Drinks,Lunch
