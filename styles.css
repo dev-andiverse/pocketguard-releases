@@ -312,6 +312,62 @@ nav a[aria-current="page"] { color: var(--text); }
   .mhero { padding-top: 40px; }
 }
 
+/* Manual card on the download page */
+.manual-cta { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.mcard {
+  flex: 1 1 560px; display: grid; grid-template-columns: minmax(0, 260px) minmax(0, 1fr); gap: 24px; align-items: center;
+  padding: 18px; border-radius: 20px; background: linear-gradient(135deg, rgba(16,185,129,.14), rgba(15,42,35,.9));
+  border: 1px solid rgba(16,185,129,.35); transition: border-color .2s, transform .2s var(--ease);
+}
+.mcard:hover { border-color: rgba(253,230,138,.55); transform: translateY(-2px); }
+.mcard:active { transform: scale(.99); }
+.mcard img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--line); }
+.mcard-text { display: grid; gap: 8px; justify-items: start; }
+.mcard-text b { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+.mcard-text > span:not(.tag):not(.mcard-go) { color: var(--text-muted); font-size: 15px; }
+.mcard-go { color: var(--gold-200); font-weight: 800; }
+.mcard:hover .mcard-go span { display: inline-block; transform: translateX(3px); transition: transform .2s; }
+.mactions { margin: 22px 0 0; }
+.print-only { display: none; }
+@media (max-width: 560px) {
+  .mcard { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+}
+
+/* Printing the manual (also how the PDF is made) */
+@media print {
+  @page { size: A4; margin: 14mm 14mm 16mm; }
+  html, body { background: #fff !important; color: #1F2937; font-size: 11pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  header.top, footer, .toc, .skip, .mactions { display: none !important; }
+  .print-only { display: block; color: #4B5563; font-size: 10pt; margin: 6px 0 0; }
+  .wrap { max-width: none; padding: 0; }
+  .mhero { padding: 0 0 18px; border-bottom: 2px solid #10B981; margin-bottom: 18px; }
+  .mhero::before { display: none; }
+  .mhero h1 { color: #0B1F1A; font-size: 28pt; margin: 10px 0 8px; }
+  .mhero .lead, .mhero .lead a { color: #374151; }
+  .tag { color: #065F46; background: #ECFDF5; border-color: #A7F3D0; }
+  .mlayout { display: block; padding: 0; }
+  .msec { border-bottom: 0; margin: 0; padding: 0; }
+  .msec + .msec { break-before: page; }
+  .msec h2 { color: #0B1F1A; font-size: 19pt; break-after: avoid; }
+  .msec h3 { color: #0B1F1A; font-size: 13pt; break-after: avoid; }
+  .msec p, .mlist, .msteps, .mtable td, .parts dd { color: #374151; font-size: 10.5pt; }
+  .msec b, .parts dd b, .mtable th { color: #111827; }
+  .msec a { color: #065F46; }
+  .shot, .split, .parts > div, .mnote, .mtable-wrap, li { break-inside: avoid; }
+  .shot img { box-shadow: none; border-color: #D1D5DB; }
+  .shot figcaption { color: #6B7280; }
+  .parts > div { background: #F7F5EF; border-color: #E5E7EB; }
+  .parts dt, .mtable thead th, .mtable caption { color: #065F46; }
+  .mnote { background: #FFFBEB; border-color: #FDE68A; }
+  .mtable-wrap { border-color: #E5E7EB; overflow: visible; }
+  .mtable { min-width: 0; }
+  .mtable th, .mtable td { border-top-color: #E5E7EB; }
+  .split { grid-template-columns: auto minmax(0, 1fr); }
+  .menus { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  code, kbd { color: #111827; background: #F3F4F6; border-color: #E5E7EB; }
+}
+
 /* Final call to action */
 .final { text-align: center; padding: 110px 0; }
 .final .box {

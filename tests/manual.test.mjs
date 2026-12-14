@@ -48,3 +48,23 @@ test('download page links to the manual', () => {
   const idx = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(idx, /href="\/manual"/);
 });
+
+test('manual offers the PDF and the PDF exists', () => {
+  const h = html();
+  assert.match(h, /href="assets\/PocketGuard-User-Manual\.pdf"[^>]*download/);
+  const pdf = new URL('../assets/PocketGuard-User-Manual.pdf', import.meta.url);
+  assert.ok(existsSync(pdf));
+  const head = readFileSync(pdf).subarray(0, 5).toString();
+  assert.equal(head, '%PDF-');
+});
+
+test('download page has a clickable manual card with the PDF', () => {
+  const idx = readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+  assert.match(idx, /<a class="mcard"[^>]*href="\/manual"/);
+  assert.match(idx, /href="assets\/PocketGuard-User-Manual\.pdf"[^>]*download/);
+});
+
+test('manual prints on a light page without the site header', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  assert.match(css, /@media print\s*\{/);
+});
